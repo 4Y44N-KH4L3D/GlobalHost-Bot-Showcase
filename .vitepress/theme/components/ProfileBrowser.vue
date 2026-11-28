@@ -30,6 +30,7 @@ async function loadProfiles({ reset = false } = {}) {
   if (reset) {
     loading.value = true
     profiles.value = []
+    total.value = 0
     offset.value = 0
   } else {
     loadingMore.value = true
@@ -112,6 +113,12 @@ async function openProfileFromUrl(profileId) {
 
 function imageUrl(path) {
   return path ? apiUrl(path) : ''
+}
+
+function githubUrl(value) {
+  const github = String(value || '').trim()
+  if (/^https:\/\/github\.com\//i.test(github)) return github
+  return `https://github.com/${encodeURIComponent(github.replace(/^@/, ''))}`
 }
 
 onMounted(() => {
@@ -223,7 +230,7 @@ onUnmounted(() => window.removeEventListener('popstate', handleHistoryChange))
           <a
             v-if="selectedProfile.github"
             class="github-link"
-            :href="`https://github.com/${selectedProfile.github.replace(/^@/, '')}`"
+            :href="githubUrl(selectedProfile.github)"
             target="_blank"
             rel="noopener noreferrer"
           >GitHub ↗</a>
@@ -256,9 +263,6 @@ onUnmounted(() => window.removeEventListener('popstate', handleHistoryChange))
           </section>
           <section v-if="selectedProfile.favourite_games" class="profile-section">
             <h3>Favourite games</h3><p>{{ selectedProfile.favourite_games }}</p>
-          </section>
-          <section v-if="selectedProfile.achievements" class="profile-section">
-            <h3>Achievements</h3><p>{{ selectedProfile.achievements }}</p>
           </section>
           <section v-if="selectedProfile.featured_project" class="profile-section featured">
             <h3>Featured project</h3><p>{{ selectedProfile.featured_project }}</p>
