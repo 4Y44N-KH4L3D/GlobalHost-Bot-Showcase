@@ -91,7 +91,7 @@ for (const profile of result.data) {
 
 ```json
 {
-  "id": "807730538205937745",
+  "id": "123456789012345678",
   "username": "example-user",
   "display_name": "Example Developer",
   "avatar_url": "https://cdn.discordapp.com/avatars/...",
