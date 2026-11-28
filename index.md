@@ -39,6 +39,8 @@ They are documented here for transparency and as a record of the project. **The 
 
 ## Browse the site
 
+- [Browse developer profiles](/profiles/)
+- [Public API documentation](/api)
 - [Why join GlobalHost?](/why-globalhost)
 - [Server tools and features](/docs/FEATURES)
 - [How the bot is built](/architecture)

@@ -15,6 +15,7 @@ export default defineConfig({
     nav: [
       { text: 'Community', link: '/' },
       { text: 'Profiles', link: '/profiles/' },
+      { text: 'Public API', link: '/api' },
       { text: 'Server Tools', link: '/docs/FEATURES' },
       { text: 'Why GlobalHost?', link: '/why-globalhost' },
       { text: 'Architecture', link: '/architecture' },
