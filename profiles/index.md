@@ -4,7 +4,7 @@ description: Browse published GlobalHost developer profiles.
 ---
 
 <script setup>
-import ProfileBrowser from '../../.vitepress/theme/components/ProfileBrowser.vue'
+import ProfileBrowser from '../.vitepress/theme/components/ProfileBrowser.vue'
 </script>
 
 # Developer profiles
