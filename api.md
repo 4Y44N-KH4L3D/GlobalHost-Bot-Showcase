@@ -64,7 +64,7 @@ GET https://api.4y44nkh4l3d.dev/api/v1/profiles?q=python&limit=20
 Use the profile's `id` from the list response:
 
 ```http
-GET https://api.4y44nkh4l3d.dev/api/v1/profiles/807730538205937745
+GET https://api.4y44nkh4l3d.dev/api/v1/profiles/123456789012345678
 ```
 
 A profile is only returned while it is published. Unpublished profiles are not included in list or detail responses.
