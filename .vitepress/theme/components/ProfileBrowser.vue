@@ -93,6 +93,7 @@ function handleHistoryChange() {
     openProfileFromUrl(profileId)
   } else {
     closeProfile({ updateHistory: false })
+    loadProfiles({ reset: true })
   }
 }
 
@@ -223,7 +224,15 @@ onUnmounted(() => window.removeEventListener('popstate', handleHistoryChange))
           >
           <span v-else class="detail-avatar avatar-fallback">{{ avatarFallback(selectedProfile) }}</span>
           <div class="identity-copy">
-            <h2>{{ selectedProfile.display_name || selectedProfile.username || 'GlobalHost member' }}</h2>
+            <div class="identity-title">
+              <h2>{{ selectedProfile.display_name || selectedProfile.username || 'GlobalHost member' }}</h2>
+              <img
+                v-if="selectedProfile.images?.badge"
+                class="profile-badge"
+                :src="imageUrl(selectedProfile.images.badge)"
+                alt="Custom profile badge"
+              >
+            </div>
             <p v-if="selectedProfile.username" class="detail-username">@{{ selectedProfile.username }}</p>
             <p v-if="selectedProfile.custom_status" class="detail-status">{{ selectedProfile.custom_status }}</p>
           </div>
@@ -334,7 +343,9 @@ onUnmounted(() => window.removeEventListener('popstate', handleHistoryChange))
 .profile-identity { display:flex; align-items:center; gap:16px; padding:22px 24px; background:#2b2d31; }
 .detail-avatar { flex:0 0 76px; width:76px; height:76px; border:5px solid #2b2d31; border-radius:50%; object-fit:cover; background:#202127; }
 .identity-copy { flex:1; min-width:0; }
+.identity-title { display:flex; align-items:center; gap:9px; }
 .identity-copy h2 { margin:0; color:#f2f3f5; font-size:1.45rem; }
+.profile-badge { width:25px; height:25px; border-radius:5px; object-fit:cover; }
 .detail-username { margin:2px 0 0; color:#b5bac1; }
 .detail-status { margin:8px 0 0; color:#dbdee1; }
 .github-link { border:1px solid #4a4d55; border-radius:6px; padding:8px 11px; color:#f2f3f5; font-size:.85rem; text-decoration:none; white-space:nowrap; }
